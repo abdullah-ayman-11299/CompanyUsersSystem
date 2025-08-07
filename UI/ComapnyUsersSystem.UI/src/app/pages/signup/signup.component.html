@@ -1,0 +1,116 @@
+<h2 class="fw-bold mb-2 text-uppercase">Sign Up as a Company</h2>
+<p class="text-white-50 mb-5">Please enter your details!</p>
+<form class="pb-5" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+  <div class="form-outline form-white mb-4">
+    <label class="form-label" for="nameAr">Company Arabic Name</label>
+    <input
+      type="text"
+      id="nameAr"
+      class="form-control form-control-lg"
+      formControlName="nameAr"
+    />
+    @if(signupForm.get('nameAr')?.invalid && signupForm.get('nameAr')?.touched)
+    {
+    <div class="mt-2">
+      @if (signupForm.get('nameAr')?.errors?.['required']) {
+      <small class="text-danger">Company Arabic Name is required.</small>
+      }
+    </div>
+    }
+  </div>
+  <div class="form-outline form-white mb-4">
+    <label class="form-label" for="nameEn">Company English Name</label>
+    <input
+      type="text"
+      id="nameEn"
+      class="form-control form-control-lg"
+      formControlName="nameEn"
+    />
+    @if(signupForm.get('nameEn')?.invalid && signupForm.get('nameEn')?.touched)
+    {
+    <div class="mt-2">
+      @if (signupForm.get('nameEn')?.errors?.['required']) {
+      <small class="text-danger">The Company English Name is required.</small>
+      }
+    </div>
+    }
+  </div>
+  <div class="form-outline form-white mb-4">
+    <label class="form-label" for="email">Email</label>
+    <input
+      type="email"
+      id="email"
+      class="form-control form-control-lg"
+      formControlName="email"
+    />
+
+    @if(signupForm.get('email')?.invalid && signupForm.get('email')?.touched) {
+    <div class="mt-2">
+      @if (signupForm.get('email')?.errors?.['required']) {
+      <small class="text-danger">The Email is required.</small>
+      }@if(signupForm.get('email')?.errors?.['email']) {
+      <small class="text-danger">The Email is required.</small>
+      }
+    </div>
+    }
+  </div>
+  <div class="form-outline form-white mb-4">
+    <label class="form-label" for="phone">Phone Number</label>
+    <input
+      type="number"
+      id="phone"
+      class="form-control form-control-lg"
+      formControlName="phone"
+      placeholder="optional"
+    />
+  </div>
+  <div class="form-outline form-white mb-4">
+    <label class="form-label" for="webSiteUrl">Website URL</label>
+    <input
+      type="text"
+      id="webSiteUrl"
+      class="form-control form-control-lg"
+      formControlName="webSiteUrl"
+      placeholder="optional"
+    />
+  </div>
+  <div class="form-outline form-white mb-4">
+    <label class="form-label" for="logo">Company Logo</label>
+    <input
+      type="file"
+      id="logo"
+      class="form-control form-control-lg"
+      formControlName="logo"
+      (change)="onFileSelected($event)"
+      accept="image/*"
+      placeholder="optional"
+    />
+    <button
+      type="button"
+      class="btn btn-outline-light btn-md mt-3 px-5"
+      (click)="showPreview()"
+    >
+      View Logo
+    </button>
+    @if(showImagePreview && logoUrl) {
+    <div>
+      <p class="text-white">Preview:</p>
+      <img
+        [src]="logoUrl"
+        alt="Company Logo"
+        style="max-width: 100%; height: auto"
+      />
+    </div>
+    }
+  </div>
+
+  <button class="btn btn-outline-light btn-lg px-5" type="submit">
+    Sign Up
+  </button>
+</form>
+<div>
+  <p class="mb-0">
+    Already have an account?
+    <a [routerLink]="['/login']" class="text-white-50 fw-bold">Login</a>
+  </p>
+</div>

@@ -19,7 +19,7 @@ namespace CompanyUsersSystem.Services
             this.repository = repository;
         }
 
-        public async Task<string> RegisterCompanyAsync(CompanySignUpDTO companySignUpDTO)
+        public async Task<string> RegisterCompanyAsync(SignUpDTO companySignUpDTO)
         {
             var company = await repository.GetByEmailAsync(companySignUpDTO.Email);
             if (company != null)

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace CompanyUsersSystem.Data.DTO_s
 {
-    public class CompanySignUpDTO
+    public class SignUpDTO
     {
         public string NameAr { get; set; }
         public string NameEn { get; set; }

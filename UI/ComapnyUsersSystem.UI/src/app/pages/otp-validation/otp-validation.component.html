@@ -1,0 +1,35 @@
+<h2 class="mb-4">Please verify your email</h2>
+<span>The verification code has been sent to your email</span>
+
+<form [formGroup]="otpForm" (ngSubmit)="onSubmit()">
+  <div class="form-outline form-white mx-4 mb-4">
+    <label class="form-label" for="otp">Enter OTP</label>
+    <input
+      id="otp"
+      maxlength="6"
+      type="text"
+      class="form-control form-control-lg"
+      formControlName="otp"
+    />
+
+    @if(otpForm.get('otp')?.invalid && otpForm.get('otp')?.touched) {
+    <div class="mt-2">
+      @if (otpForm.get('otp')?.errors?.['required']) {
+      <small class="text-danger">The OTP is required.</small>
+      }@if(otpForm.get('otp')?.errors?.['pattern']) {
+      <small class="text-danger">The OTP should be 6 characters.</small>
+      }
+    </div>
+    }
+  </div>
+  <div class="text-center mb-3">
+    <button class="btn btn-primary" type="submit">Verify</button>
+  </div>
+</form>
+
+<div class="form-outline form-white mx-4">
+  <span class="text-white-50 mx-2">Not received yet?</span>
+  <a class="text-primary" href="#" (click)="resendOtp($event)"
+    >Resend verification code</a
+  >
+</div>
